@@ -6,6 +6,15 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import { CartPage, CheckoutPage, CollectionsPage, ContentPage, OrderPage, ProductPage } from "./components/Storefront";
 
+
+function DemoBanner() {
+  return (
+    <div role="note" style={{ background: "#382d27", color: "#fff", textAlign: "center", padding: "8px 16px", fontSize: 13 }}>
+      Loja em demonstração — produtos, preços e prazos são ilustrativos e nenhum pedido é cobrado.
+    </div>
+  );
+}
+
 function Router() {
   return <Switch>
     <Route path="/" component={Home} />
@@ -33,5 +42,5 @@ function Router() {
 }
 
 export default function App() {
-  return <ErrorBoundary><ThemeProvider defaultTheme="light"><TooltipProvider><Router /></TooltipProvider></ThemeProvider></ErrorBoundary>;
+  return <ErrorBoundary><ThemeProvider defaultTheme="light"><TooltipProvider><DemoBanner /><Router /></TooltipProvider></ThemeProvider></ErrorBoundary>;
 }
